@@ -22,7 +22,7 @@ const Formulario = () => {
         <InputComponent texto={'Cargo'} placeholder={'Digite seu cargo'} type={'text'} />
         <InputComponent texto={'Imagem'} placeholder={'Digite o endereço da imagem'} type={'text'} />
         <SelectComponent label={'Times'} itens={times}/>
-        <Botao texto={'Criar card'}/>
+        <Botao>Criar Card</Botao>
       </form>
     </section>
   )

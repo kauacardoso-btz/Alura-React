@@ -1,8 +1,8 @@
 import './Botao.css'
 
-const Botao = ({texto}) => {
+const Botao = (props) => {
   return (
-    <button>{texto}</button>
+    <button className='botao'>{props.children}</button>
   )
 }
 
