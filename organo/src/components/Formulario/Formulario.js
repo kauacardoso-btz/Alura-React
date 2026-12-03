@@ -4,17 +4,7 @@ import SelectComponent from './SelectComponent/SelectComponent'
 import Botao from '../Botao/Botao'
 import { useState } from 'react'
 
-const Formulario = () => {
-  const times = [
-    'Programação',
-    'Front-End',
-    'Data Science',
-    'DevOps',
-    'UX e Design',
-    'Mobile',
-    'Inovação e Gestão'
-  ]
-
+const Formulario = ({ times, setColaboradores }) => {
   const [nome, setNome] = useState('')
   const [cargo, setCargo] = useState('')
   const [urlImagem, setUrlImagem] = useState('')
@@ -22,7 +12,21 @@ const Formulario = () => {
 
   const aoSalvar = (event) => {
     event.preventDefault()
-    console.log(time);
+
+    const colaborador = {
+      nome: nome,
+      cargo: cargo,
+      urlImagem: urlImagem,
+      time: time
+    }
+
+    setColaboradores(colaboradoresAnteriores => [...colaboradoresAnteriores, colaborador])
+  
+    // Limpando o formulário
+    setNome('')
+    setCargo('')
+    setUrlImagem('')
+    setTime(times[0])
   }
 
   return (
