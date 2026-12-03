@@ -4,7 +4,7 @@ const CardColaborador = ({ colaborador }) => {
     return (
         <div className='colaborador'>
             {colaborador.urlImagem && (
-                <div className='cabecalho'>
+                <div className='cabecalho' style={{ backgroundColor: colaborador.time.corPrimaria }}>
                     <img
                         src={colaborador.urlImagem}
                         alt={`Foto de ${colaborador.nome}`}
