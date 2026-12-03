@@ -1,11 +1,19 @@
 import './SelectComponent.css'
 
-const SelectComponent = (props) => {
+const SelectComponent = ({ label, itens, valor, aoAlterado }) => {
+
+    const aoSelecionado = (event) => {
+        aoAlterado(event.target.value)
+    }
+
     return (
         <div className='lista-suspensa'>
-            <label>{props.label}</label>
-            <select>
-                {props.itens.map((item) => {
+            <label>{label}</label>
+            <select 
+                value={valor}
+                onChange={aoSelecionado}
+            >
+                {itens.map((item) => {
                     return <option key={item}>{item}</option>
                 })}
             </select>

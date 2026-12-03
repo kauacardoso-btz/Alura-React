@@ -2,6 +2,7 @@ import InputComponent from './InputComponent/InputComponent'
 import './Formulario.css'
 import SelectComponent from './SelectComponent/SelectComponent'
 import Botao from '../Botao/Botao'
+import { useState } from 'react'
 
 const Formulario = () => {
   const times = [
@@ -14,14 +15,51 @@ const Formulario = () => {
     'Inovação e Gestão'
   ]
 
+  const [nome, setNome] = useState('')
+  const [cargo, setCargo] = useState('')
+  const [urlImagem, setUrlImagem] = useState('')
+  const [time, setTime] = useState(times[0])
+
+  const aoSalvar = (event) => {
+    event.preventDefault()
+    console.log(time);
+  }
+
   return (
     <section className='formulario'>
-      <form>
+      <form onSubmit={aoSalvar}>
         <h2>Preencha os dados para criar o card do colaborador</h2>
-        <InputComponent texto={'Nome'} placeholder={'Digite seu nome'} type={'text'} />
-        <InputComponent texto={'Cargo'} placeholder={'Digite seu cargo'} type={'text'} />
-        <InputComponent texto={'Imagem'} placeholder={'Digite o endereço da imagem'} type={'text'} />
-        <SelectComponent label={'Times'} itens={times}/>
+        <InputComponent
+          texto={'Nome'}
+          placeholder={'Digite seu nome'}
+          type={'text'}
+          required={true}
+          valor={nome}
+          aoAlterado={valor => setNome(valor)}
+        />
+        <InputComponent
+          texto={'Cargo'}
+          placeholder={'Digite seu cargo'}
+          type={'text'}
+          required={true}
+          valor={cargo}
+          aoAlterado={valor => setCargo(valor)}
+        />
+        <InputComponent
+          texto={'Imagem'}
+          placeholder={'Digite o endereço da imagem'}
+          type={'text'}
+          valor={urlImagem}
+          aoAlterado={valor => setUrlImagem(valor)}
+        />
+
+        <SelectComponent
+          label={'Times'}
+          itens={times}
+          valor={time}
+          aoAlterado={valor => setTime(valor)}
+        />
+
         <Botao>Criar Card</Botao>
       </form>
     </section>

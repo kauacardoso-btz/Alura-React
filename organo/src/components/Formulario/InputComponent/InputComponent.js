@@ -1,10 +1,28 @@
 import './InputComponent.css'
 
-const InputComponent = ({ texto, placeholder, type }) => {
+const InputComponent = ({ 
+    texto, 
+    placeholder, 
+    type, 
+    required,
+    valor, 
+    aoAlterado
+}) => {
+    const aoDigitado = (event) => {
+        aoAlterado(event.target.value)
+    }
+
     return (
         <div className="campo-texto">
             <label>{texto}</label>
-            <input placeholder={placeholder} type={type}></input>
+            <input
+                value={valor}
+                onChange={aoDigitado}
+                placeholder={placeholder}
+                type={type}
+                required={required}
+            >
+            </input>
         </div>
     )
 }
