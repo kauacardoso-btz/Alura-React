@@ -4,7 +4,7 @@ import SelectComponent from './SelectComponent/SelectComponent'
 import Botao from '../Botao/Botao'
 import { useState } from 'react'
 
-const Formulario = ({ times, setColaboradores }) => {
+const Formulario = ({ times, addNovoColaborador }) => {
   const [nome, setNome] = useState('')
   const [cargo, setCargo] = useState('')
   const [urlImagem, setUrlImagem] = useState('')
@@ -13,15 +13,13 @@ const Formulario = ({ times, setColaboradores }) => {
   const aoSalvar = (event) => {
     event.preventDefault()
 
-    const colaborador = {
-      nome: nome,
-      cargo: cargo,
-      urlImagem: urlImagem,
-      time: time
-    }
+    addNovoColaborador({
+      nome,
+      cargo,
+      urlImagem,
+      time
+    })
 
-    setColaboradores(colaboradoresAnteriores => [...colaboradoresAnteriores, colaborador])
-  
     // Limpando o formulário
     setNome('')
     setCargo('')

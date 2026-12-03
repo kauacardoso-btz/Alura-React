@@ -15,12 +15,20 @@ function App() {
   ]
 
   const [colaboradores, setColaboradores] = useState([])
+  const addNovoColaborador = (colaborador) => {
+    setColaboradores(colaboradoresAnteriores => [...colaboradoresAnteriores, colaborador])
+  }
+
 
   return (
     <div className="App">
       <Banner />
-      <Formulario times={times} setColaboradores={setColaboradores} />
-      <Time colaboradores={colaboradores} times={times}/>
+      <Formulario 
+        times={times} 
+        addNovoColaborador={addNovoColaborador} />
+      <Time 
+        colaboradores={colaboradores} 
+        times={times}/>
     </div>
   );
 }
