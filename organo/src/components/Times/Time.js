@@ -10,13 +10,21 @@ const Time = ({ colaboradores, times }) => {
             */}
             {times.map((time) => {
                 const colaboradoresDoTime = colaboradores.filter(
-                    (colaborador) => colaborador.time === time
+                    (colaborador) => colaborador.time === time.nome
                 )
 
                 // Retorna o componente montado como uma seção do time
                 return (
-                    <section key={time}>
-                        <h3>{time}</h3>
+                    <section
+                        key={time.nome}
+                        className='time'
+                        style={{ backgroundColor: time.corSecundaria }}
+                    >
+                        <h3
+                            style={{ borderColor: time.corPrimaria }}
+                        >
+                            {time.nome}
+                        </h3>
                         {/* 
                             Se houver colaboradores, ele percorre essa lista (antes filtrada) 
                             e cria um componente card individual para cada um

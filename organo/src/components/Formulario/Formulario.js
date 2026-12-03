@@ -8,7 +8,7 @@ const Formulario = ({ times, addNovoColaborador }) => {
   const [nome, setNome] = useState('')
   const [cargo, setCargo] = useState('')
   const [urlImagem, setUrlImagem] = useState('')
-  const [time, setTime] = useState(times[0])
+  const [time, setTime] = useState(times[0].nome)
 
   const aoSalvar = (event) => {
     event.preventDefault()
@@ -24,7 +24,7 @@ const Formulario = ({ times, addNovoColaborador }) => {
     setNome('')
     setCargo('')
     setUrlImagem('')
-    setTime(times[0])
+    setTime(times[0].nome)
   }
 
   return (
