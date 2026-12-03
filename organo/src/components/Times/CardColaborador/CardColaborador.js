@@ -2,16 +2,21 @@ import './CardColaborador.css'
 
 const CardColaborador = ({ colaborador }) => {
     return (
-        <div>
-            <h3>{colaborador.nome}</h3>
-            <p>{colaborador.cargo}</p>
-            <p>{colaborador.time}</p>
+        <div className='colaborador'>
             {colaborador.urlImagem && (
-                <img
-                    src={colaborador.urlImagem}
-                    alt={`Foto de ${colaborador.nome}`}
-                />
+                <div className='cabecalho'>
+                    <img
+                        src={colaborador.urlImagem}
+                        alt={`Foto de ${colaborador.nome}`}
+                    />
+                </div>
             )}
+            <div className='rodape'>
+                <h4>
+                    {colaborador.nome}
+                </h4>
+                <h5>{colaborador.cargo}</h5>
+            </div>
         </div>
     )
 }
